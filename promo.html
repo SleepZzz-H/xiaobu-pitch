@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>小步 · 15 秒宣传片（可录屏）</title>
+<style>
+  :root{
+    --paper:#F6F1E8; --paper2:#EFE7D9; --ink:#23201C; --ink2:#4A443C; --ink3:#8A8177;
+    --clay:#D2613E; --clay-soft:#E8A489; --pine:#2F5D50; --pine-soft:#8FB3A8;
+    --line:rgba(35,32,28,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:#111;overflow:hidden}
+  #stage{
+    position:absolute;left:50%;top:50%;width:1920px;height:1080px;
+    transform-origin:center center;
+    background:
+      radial-gradient(120% 90% at 50% 0%, #FBF7EF 0%, var(--paper) 46%, #EEE5D5 100%);
+    overflow:hidden;font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);
+  }
+  .serif{font-family:"Noto Serif SC","Songti SC","SimSun",serif}
+
+  /* ── 颗粒 ── */
+  #stage::after{
+    content:"";position:absolute;inset:0;pointer-events:none;opacity:.05;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* ══ 第一幕：字 ══ */
+  #actA{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:1400px;text-align:center}
+  #actA .ln{font-size:104px;line-height:1.3;letter-spacing:.02em;font-weight:700;
+            font-family:"Noto Serif SC","Songti SC","SimSun",serif}
+  #actA .ln .ch{display:inline-block;opacity:0;transform:translateY(14px)}
+  #actA .ln.hot{color:var(--clay)}
+  #actA .ln.small{font-size:44px;font-weight:400;color:var(--ink3);margin-top:26px;letter-spacing:.06em}
+
+  /* ══ 手机 ══ */
+  #phone{
+    position:absolute;left:50%;top:50%;width:430px;height:820px;
+    transform:translate(-50%,-50%) scale(.94);opacity:0;
+    background:#FFFBF2;border-radius:52px;
+    box-shadow:0 0 0 11px #2B2724, 0 0 0 13px #4A443C, 0 60px 120px -40px rgba(35,32,28,.55);
+    overflow:hidden;
+  }
+  #phone .inner{position:absolute;inset:0;padding:38px 26px 0;display:flex;flex-direction:column}
+  #phone .greet{font-size:31px;font-weight:800;letter-spacing:.01em}
+  #phone .date{font-size:14px;color:var(--ink3);margin-top:5px}
+  #phone .muted{font-size:14px;color:var(--ink3);margin-top:14px;display:flex;align-items:center;gap:7px}
+  #phone .dot{width:7px;height:7px;border-radius:50%;background:var(--pine)}
+  #phone .ringmini{
+    position:absolute;right:26px;top:36px;width:56px;height:56px;border-radius:50%;
+    border:3px solid #E4DCCB;display:grid;place-items:center;font-size:13px;font-weight:700;
+  }
+  .cards{margin-top:22px;display:flex;flex-direction:column}
+  .cards > *{margin-bottom:12px}
+  .newslot{height:0;opacity:0;overflow:hidden;margin-bottom:0}
+  .card{
+    background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:16px 18px;
+    box-shadow:0 12px 26px -22px rgba(35,32,28,.6);
+  }
+  .card .t{font-size:20px;font-weight:700;display:flex;align-items:center;gap:10px}
+  .card .o{width:19px;height:19px;border-radius:50%;border:2px solid #C9C0AF;flex:0 0 auto}
+  .card .m{font-size:13px;color:var(--ink3);margin-top:8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .pill{font-size:12px;padding:3px 9px;border-radius:999px;background:var(--paper2);color:var(--ink2)}
+  .pill.red{background:rgba(210,97,62,.12);color:var(--clay);font-weight:700}
+  .card.urgent{border-color:var(--clay);border-width:2px}
+  .card.urgent .t{color:var(--clay)}
+  .card.new{
+    border-color:var(--pine);border-width:2px;background:linear-gradient(180deg,#FFFDF7,#F5FAF7);
+    overflow:hidden;
+  }
+  .card.new .t{color:var(--pine)}
+  .badge{font-size:11.5px;padding:3px 9px;border-radius:999px;background:rgba(47,93,80,.12);color:var(--pine);font-weight:700}
+
+  /* 底部输入条 */
+  #inputbar{
+    position:absolute;left:20px;right:20px;bottom:20px;height:64px;border-radius:32px;
+    background:#fff;border:1.5px solid var(--line);display:flex;align-items:center;padding:0 10px 0 22px;
+    box-shadow:0 16px 34px -24px rgba(35,32,28,.7);opacity:0;transform:translateY(14px);
+  }
+  #inputbar .ph{font-size:15px;color:var(--ink3);flex:1;white-space:nowrap;overflow:hidden}
+  #inputbar .mic{
+    width:44px;height:44px;border-radius:50%;background:var(--pine);display:grid;place-items:center;flex:0 0 auto;
+  }
+  #inputbar .mic svg{width:20px;height:20px}
+  #waves{position:absolute;left:50%;top:50%;width:44px;height:44px;transform:translate(-50%,-50%);pointer-events:none}
+  #waves i{position:absolute;inset:0;border-radius:50%;border:2px solid var(--pine);opacity:0}
+
+  /* ══ 第三幕：通知 ══ */
+  #notif{
+    position:absolute;left:12px;right:12px;top:12px;border-radius:28px;
+    background:rgba(255,252,245,.97);border:1px solid rgba(35,32,28,.08);
+    box-shadow:0 26px 60px -28px rgba(35,32,28,.75);padding:16px 18px 15px;
+    transform:translateY(-130%);opacity:0;
+  }
+  #notif .top{display:flex;align-items:center;gap:9px}
+  #notif .top img{width:22px;height:22px;border-radius:6px}
+  #notif .top b{font-size:12.5px;letter-spacing:.1em;color:var(--ink2);font-weight:700}
+  #notif .top span{margin-left:auto;font-size:12px;color:var(--ink3)}
+  #notif .nt{font-size:21px;font-weight:800;margin-top:11px;letter-spacing:.01em}
+  #notif .nb{font-size:14px;color:var(--ink2);margin-top:5px}
+  #notif .acts{display:flex;gap:9px;margin-top:13px}
+  #notif .acts i{
+    flex:1;text-align:center;font-style:normal;font-size:14px;font-weight:700;
+    padding:9px 0;border-radius:13px;background:var(--paper2);color:var(--ink2);
+  }
+  #notif .acts i.p{background:var(--pine);color:#FFFBF2}
+  #dim{position:absolute;inset:0;background:#F6F1E8;opacity:0;pointer-events:none}
+
+  /* ══ 第四幕：收尾 ══ */
+  #actD{position:absolute;inset:0;opacity:0}
+  #actD .logo{position:absolute;left:120px;top:120px;display:flex;align-items:center;gap:16px}
+  #actD .logo img{width:64px;height:64px}
+  #actD .logo b{font-size:26px;letter-spacing:.08em}
+  #actD .slogan{position:absolute;left:120px;bottom:190px;font-size:108px;line-height:1.26;font-weight:700}
+  #actD .slogan em{font-style:normal;color:var(--clay)}
+  #actD .sub{position:absolute;left:126px;bottom:130px;font-size:22px;color:var(--ink3);letter-spacing:.12em}
+  #actD .mascot{position:absolute;right:120px;bottom:120px;width:360px;opacity:0}
+
+  /* ── 竖版 9:16 ── */
+  body.vert #stage{width:1080px;height:1920px}
+  body.vert #actA{width:940px}
+  body.vert #actA .ln{font-size:76px}
+  body.vert #actA .ln.small{font-size:36px;margin-top:34px}
+  body.vert #actD .logo{left:86px;top:120px}
+  body.vert #actD .slogan{left:86px;bottom:auto;top:900px;font-size:92px}
+  body.vert #actD .sub{left:90px;bottom:auto;top:1162px;font-size:24px}
+  body.vert #actD .mascot{right:auto;left:50%;margin-left:-190px;bottom:auto;top:330px;width:380px}
+
+  /* ── 控制条（录屏前隐藏） ── */
+  #hud{position:fixed;left:18px;bottom:16px;z-index:9;display:flex;gap:10px;align-items:center;
+       font:13px/1 "Microsoft YaHei",sans-serif;color:#fff;opacity:.55;transition:opacity .2s}
+  #hud:hover{opacity:1}
+  #hud button{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);color:#fff;
+       padding:6px 12px;border-radius:8px;cursor:pointer;font:inherit}
+  body.rec #hud{display:none}
+</style>
+</head>
+<body>
+<div id="stage">
+  <!-- 第一幕 -->
+  <div id="actA">
+    <div class="ln" id="l1"></div>
+    <div class="ln hot" id="l2"></div>
+    <div class="ln small" id="l3">她一条都没点开。</div>
+  </div>
+
+  <!-- 第二 / 三幕 -->
+  <div id="phone">
+    <div class="inner">
+      <div class="greet serif">晚上好</div>
+      <div class="date">11月22日 · 星期日</div>
+      <div class="ringmini">1/5</div>
+      <div class="muted"><span class="dot"></span>还有 4 件事，其中 1 件重要</div>
+
+      <div class="cards">
+        <div class="newslot" id="newslot">
+          <div class="card new" id="cardNew">
+            <div class="t"><span class="o" style="border-color:#2F5D50"></span>陪我妈去医院</div>
+            <div class="m"><span class="badge">已记下</span><span>明天 09:00</span></div>
+          </div>
+        </div>
+        <div class="card urgent" id="cardUrgent">
+          <div class="t"><span class="o"></span>交课程设计文档</div>
+          <div class="m"><span class="pill red">已逾期</span><span>2 天前</span></div>
+        </div>
+        <div class="card">
+          <div class="t"><span class="o"></span>给家里回个电话</div>
+          <div class="m"><span class="pill">明天 02:04</span></div>
+        </div>
+        <div class="card">
+          <div class="t"><span class="o"></span>整理开题资料</div>
+          <div class="m"><span class="pill">明天 14:14</span></div>
+        </div>
+      </div>
+
+
+      <div id="inputbar">
+        <span class="ph" id="ph">说出来，我替你记住…</span>
+        <span class="mic">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#FFFBF2" stroke-width="2" stroke-linecap="round">
+            <rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>
+          </svg>
+        </span>
+        <div id="waves"><i></i><i></i><i></i></div>
+      </div>
+
+      <div id="dim"></div>
+      <div id="notif">
+        <div class="top"><img src="assets/promo/mascot-icon.png" alt=""><b>小步</b><span>现在</span></div>
+        <div class="nt">陪我妈去医院</div>
+        <div class="nb">09:00 · 该出门了，路上一小时</div>
+        <div class="acts"><i class="p">完成</i><i>推迟 10 分钟</i></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 第四幕 -->
+  <div id="actD">
+    <div class="logo"><img src="assets/promo/mascot-icon.png" alt=""><b>轻记 · 小步</b></div>
+    <div class="slogan serif">说出来，<br>就有人替你<em>记住</em>。</div>
+    <div class="sub">一个会听你说话的提醒 App</div>
+    <img class="mascot" src="assets/promo/mascot-front.png" alt="">
+  </div>
+
+  <div id="hud"><button id="play">▶ 播放</button><button id="rec">录屏模式</button><span id="tc">0.00s</span></div>
+</div>
+
+<script>
+(function(){
+  var stage = document.getElementById('stage');
+  var q0 = new URLSearchParams(location.search);
+  var vert = q0.get('v') === '1';
+  if (vert) document.body.classList.add('vert');
+  var PS = vert ? 1.28 : 1;               // 竖版把手机放大
+  function fit(){
+    var W = vert ? 1080 : 1920, H = vert ? 1920 : 1080;
+    var s = Math.min(window.innerWidth/W, window.innerHeight/H);
+    stage.style.transform = 'translate(-50%,-50%) scale('+s+')';
+  }
+  fit(); addEventListener('resize', fit);
+
+  // ── 文案逐字 ──
+  var L1='11 条待办，', L2='7 条是红的。';
+  function split(el, txt, start, step){
+    el.innerHTML = '';
+    var chars = [...txt];
+    chars.forEach(function(c,i){
+      var sp = document.createElement('span');
+      sp.className='ch'; sp.textContent = c===' ' ? '\u00A0' : c;
+      el.appendChild(sp);
+    });
+    return {el:el, chars:[...el.children], start:start, step:step};
+  }
+  var s1 = split(document.getElementById('l1'), L1, 0.25, 0.075);
+  var s2 = split(document.getElementById('l2'), L2, 1.15, 0.075);
+  var l3 = document.getElementById('l3');
+
+  var $ = function(id){return document.getElementById(id)};
+  var newslot=$('newslot'), inputbar=$('inputbar'),
+      ph=$('ph'), actA=$('actA'), phone=$('phone'), actD=$('actD'),
+      mascot=actD.querySelector('.mascot'), waves=[...document.querySelectorAll('#waves i')];
+
+  var TYPE = '明天九点陪我妈去医院';
+  var morning = false;
+  var elGreet = document.querySelector('#phone .greet');
+  var elDate = document.querySelector('#phone .date');
+  var elMuted = document.querySelector('#phone .muted');
+  function setMorning(){
+    morning = true;
+    elGreet.textContent = '早安';
+    elDate.textContent = '11月23日 · 星期一';
+    elMuted.innerHTML = '<span class="dot"></span>今天 1 件事，早上 9 点';
+  }
+  function setEvening(){
+    morning = false;
+    elGreet.textContent = '晚上好';
+    elDate.textContent = '11月22日 · 星期日';
+    elMuted.innerHTML = '<span class="dot"></span>还有 4 件事，其中 1 件重要';
+  }
+  function clamp01(x){return x<0?0:x>1?1:x}
+  function ease(x){x=clamp01(x);return 1-Math.pow(1-x,3)}
+  function seg(t,a,b){return clamp01((t-a)/(b-a))}
+
+  function render(t){
+    // A：字
+    s1.chars.forEach(function(c,i){ c.style.opacity = t> s1.start + i*s1.step ? 1 : 0; c.style.transform='none'; });
+    s2.chars.forEach(function(c,i){ var on = t> s2.start + i*s2.step; c.style.opacity=on?1:0; c.style.transform='none'; });
+    l3.style.opacity = seg(t,2.35,2.6);
+    actA.style.opacity = 1 - seg(t,3.05,3.45);
+    actA.style.transform = 'translate(-50%,-50%) scale('+(1-0.03*seg(t,3.05,3.45))+')';
+
+    // B：手机
+    var p = ease(seg(t,3.1,3.9));
+    var out = ease(seg(t,11.8,12.35));
+    phone.style.opacity = p * (1-out);
+    phone.style.transform = 'translate(-50%,-50%) translateX('+(out*(vert?0:330))+'px) scale('
+      + ((0.94+0.06*p) * (1-0.1*out) * PS) + ') translateY('+((1-p)*40)+'px)';
+
+    // 新卡从顶部展开（其余卡片被自然顶下去）
+    var nc = ease(seg(t,7.55,8.05));
+    newslot.style.height = (nc*96)+'px';
+    newslot.style.marginBottom = (nc*12)+'px';
+    newslot.style.opacity = seg(t,7.55,7.8);
+    newslot.firstElementChild.style.transform = 'translateY('+((1-nc)*-12)+'px)';
+
+    // 输入条
+    var ib = ease(seg(t,5.9,6.25));
+    inputbar.style.opacity = ib;
+    inputbar.style.transform = 'translateY('+((1-ib)*14)+'px)';
+
+    // 打字
+    var n = Math.floor(seg(t,6.3,7.15)*TYPE.length);
+    ph.textContent = n>0 ? TYPE.slice(0,n) : '说出来，我替你记住…';
+    ph.style.color = n>0 ? 'var(--ink)' : 'var(--ink3)';
+
+    // 声波
+    waves.forEach(function(w,i){
+      var k = seg(t,6.35,7.3);
+      var ph2 = ((t*1.6 + i*0.33) % 1);
+      var on = (k>0 && k<1);
+      w.style.opacity = on ? (1-ph2)*0.7 : 0;
+      var sc = 1 + ph2*2.6;
+      w.style.transform = 'scale('+sc+')';
+    });
+
+    // C：通知
+    var dim = ease(seg(t,8.65,9.05));
+    document.getElementById('dim').style.opacity = dim*0.62;
+    // 时间跳到第二天早上（在变暗的掩护下切换）
+    if (t > 8.8 && !morning) { setMorning(); }
+    if (t < 8.8 && morning) { setEvening(); }
+    var c = ease(seg(t,8.95,9.55));
+    var nf = document.getElementById('notif');
+    nf.style.opacity = seg(t,8.95,9.15);
+    nf.style.transform = 'translateY('+((1-c)*-130)+'%)';
+
+    // D：收尾
+    var d = ease(seg(t,11.95,12.7));
+    actD.style.opacity = d;
+    actD.querySelector('.slogan').style.transform = 'translateY('+((1-d)*24)+'px)';
+    mascot.style.opacity = seg(t,12.7,13.4);
+    mascot.style.transform = 'translateY('+((1-ease(seg(t,12.7,13.4)))*26)+'px)';
+  }
+
+  // ── 播放器 ──
+  var DUR = 15.0, t0 = performance.now(), playing = false, frozen = -1;
+  var q = new URLSearchParams(location.search);
+  if (q.has('t')) { frozen = parseFloat(q.get('t')); playing = false; }
+  else if (q.get('auto')==='1') { playing = true; }
+  if (q.get('rec')==='1') document.body.classList.add('rec');
+
+  var tc = document.getElementById('tc');
+  function loop(now){
+    var t;
+    if (frozen >= 0) t = frozen;
+    else if (!playing) t = 0;
+    else {
+      t = (now - t0)/1000;
+      if (t > DUR) { t0 = now; t = 0; }
+    }
+    render(t);
+    tc.textContent = t.toFixed(2)+'s';
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+
+  document.getElementById('play').onclick = function(){
+    frozen = -1; playing = true; t0 = performance.now(); this.textContent='▶ 播放中';
+  };
+  document.getElementById('rec').onclick = function(){
+    document.body.classList.toggle('rec');
+    if (document.body.classList.contains('rec')) { frozen=-1; playing=true; t0=performance.now(); }
+  };
+  addEventListener('keydown', function(e){
+    if (e.code==='Space'){ e.preventDefault(); frozen=-1; playing=!playing; t0=performance.now(); }
+  });
+})();
+</script>
+</body>
+</html>

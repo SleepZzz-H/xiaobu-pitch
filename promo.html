@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
@@ -349,6 +349,15 @@
     requestAnimationFrame(loop);
   }
   requestAnimationFrame(loop);
+
+  // 逐帧渲染用：window.__seek(秒) 立刻停在该帧
+  window.__seek = function(sec){ frozen = +sec; playing = false; render(frozen); return true; };
+  window.__ready = function(){
+    var imgs = [...document.images];
+    return Promise.all(imgs.map(function(i){
+      return i.complete ? Promise.resolve() : new Promise(function(r){ i.onload = i.onerror = r; });
+    })).then(function(){ return imgs.length; });
+  };
 
   document.getElementById('play').onclick = function(){
     frozen = -1; playing = true; t0 = performance.now(); this.textContent='▶ 播放中';

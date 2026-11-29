@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
@@ -105,7 +105,7 @@
     padding:9px 0;border-radius:13px;background:var(--paper2);color:var(--ink2);
   }
   #notif .acts i.p{background:var(--pine);color:#FFFBF2}
-  #dim{position:absolute;inset:0;background:#F6F1E8;opacity:0;pointer-events:none}
+  #dim{position:absolute;inset:0;background:#EFE6D4;opacity:0;pointer-events:none}
 
   /* ══ 第四幕：收尾 ══ */
   #actD{position:absolute;inset:0;opacity:0}
@@ -151,7 +151,7 @@
       <div class="greet serif">晚上好</div>
       <div class="date">11月22日 · 星期日</div>
       <div class="ringmini">1/5</div>
-      <div class="muted"><span class="dot"></span>还有 4 件事，其中 1 件重要</div>
+      <div class="muted"><span class="dot"></span>还有 5 件事，其中 1 件重要</div>
 
       <div class="cards">
         <div class="newslot" id="newslot">
@@ -171,6 +171,10 @@
         <div class="card">
           <div class="t"><span class="o"></span>整理开题资料</div>
           <div class="m"><span class="pill">明天 14:14</span></div>
+        </div>
+        <div class="card">
+          <div class="t"><span class="o"></span>买牛奶</div>
+          <div class="m"><span class="pill">今天 22:04</span><span>每周三、四</span></div>
         </div>
       </div>
 
@@ -257,7 +261,7 @@
     morning = false;
     elGreet.textContent = '晚上好';
     elDate.textContent = '11月22日 · 星期日';
-    elMuted.innerHTML = '<span class="dot"></span>还有 4 件事，其中 1 件重要';
+    elMuted.innerHTML = '<span class="dot"></span>还有 5 件事，其中 1 件重要';
   }
   function clamp01(x){return x<0?0:x>1?1:x}
   function ease(x){x=clamp01(x);return 1-Math.pow(1-x,3)}
@@ -307,7 +311,7 @@
 
     // C：通知
     var dim = ease(seg(t,8.65,9.05));
-    document.getElementById('dim').style.opacity = dim*0.62;
+    document.getElementById('dim').style.opacity = dim*0.93;
     // 时间跳到第二天早上（在变暗的掩护下切换）
     if (t > 8.8 && !morning) { setMorning(); }
     if (t < 8.8 && morning) { setEvening(); }

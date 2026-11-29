@@ -217,7 +217,7 @@
   var q0 = new URLSearchParams(location.search);
   var vert = q0.get('v') === '1';
   if (vert) document.body.classList.add('vert');
-  var PS = vert ? 1.28 : 1;               // 竖版把手机放大
+  var PS = vert ? 1.6 : 1.06;             // 竖版把手机放大（手机屏上要占满，字才看得清）
   function fit(){
     var W = vert ? 1080 : 1920, H = vert ? 1920 : 1080;
     var s = Math.min(window.innerWidth/W, window.innerHeight/H);
